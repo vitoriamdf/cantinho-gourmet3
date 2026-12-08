@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cantinho Gourmet | Doces e bolos artesanais</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --plum:#3b1f4f; --lilac:#b79ced; --lilac-d:#7d56c9; --mist:#f3ecfc; --bg:#fffbff; --card:#ffffff; --berry:#d9558c; --text:#3b1f4f; --muted:#6e5a80;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--plum:#f1e8ff;--lilac:#8e6bd6;--lilac-d:#c9b2f5;--mist:#2a1a3a;--bg:#1d1229;--card:#2a1a3a;--text:#f1e8ff;--muted:#bba6d1;}
+}
+:root[data-theme="dark"]{--plum:#f1e8ff;--lilac:#8e6bd6;--lilac-d:#c9b2f5;--mist:#2a1a3a;--bg:#1d1229;--card:#2a1a3a;--text:#f1e8ff;--muted:#bba6d1;}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Nunito,system-ui,sans-serif;line-height:1.6}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.15;margin:0}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--berry);outline-offset:3px}
+
+/* hero */
+.hero{background:var(--lilac);color:#2b1340;padding:28px 0 90px;position:relative}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:34px;
+  background:radial-gradient(circle at 25px 0,var(--lilac) 24px,transparent 25px) 0 0/50px 34px repeat-x;transform:translateY(33px)}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:56px}
+.logo{font-family:"DM Serif Display",serif;font-size:1.4rem;text-decoration:none}
+nav .links{display:flex;gap:18px;font-weight:600;font-size:.95rem}
+nav .links a{text-decoration:none}
+nav .links a:hover{text-decoration:underline}
+.hero h1{font-size:clamp(2.6rem,9vw,5.2rem);max-width:12ch}
+.hero p{font-size:1.15rem;max-width:44ch;margin:18px 0 28px}
+.btn{display:inline-block;background:#2b1340;color:#fff;padding:14px 26px;border-radius:999px;font-weight:800;text-decoration:none;border:0;cursor:pointer;font-family:inherit;font-size:1rem}
+.btn:hover{background:var(--berry)}
+.btn.light{background:#fff;color:#2b1340}
+.btn.light:hover{background:var(--berry);color:#fff}
+
+/* produtos */
+section{padding:84px 0 24px}
+.sub{color:var(--muted);max-width:52ch;margin:10px 0 36px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:24px}
+.card{background:var(--card);border-radius:26px 26px 18px 18px;overflow:hidden;border:2px solid var(--mist);display:flex;flex-direction:column}
+.photo{aspect-ratio:4/5;display:grid;place-items:center;font-size:4.2rem;background:var(--mist);position:relative}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo small{position:absolute;bottom:8px;left:12px;font-size:.7rem;color:var(--muted);font-weight:600}
+.dots{position:absolute;bottom:12px;left:0;right:0;display:flex;justify-content:center;gap:10px}
+.dots button{width:14px;height:14px;border-radius:50%;border:2px solid #fff;background:rgba(43,19,64,.45);padding:0;cursor:pointer}
+.dots button.on{background:#fff}
+.info{padding:18px 20px 22px;display:flex;flex-direction:column;gap:6px;flex:1}
+.info h3{font-size:1.4rem}
+.info p{margin:0;color:var(--muted);font-size:.95rem;flex:1}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:10px}
+.price{font-weight:800;font-size:1.2rem;color:var(--lilac-d)}
+.order{background:var(--lilac);color:#2b1340;padding:9px 16px;border-radius:999px;font-weight:800;text-decoration:none;font-size:.9rem}
+.order:hover{background:var(--berry);color:#fff}
+
+/* encomendas */
+.note{background:var(--mist);border-radius:28px;padding:32px;display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.note h3{font-size:1.3rem;margin-bottom:4px}
+.note p{margin:0;color:var(--muted)}
+
+/* contato */
+.contact{background:var(--plum);color:#fff;border-radius:34px;padding:48px 28px;text-align:center;margin-top:70px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .contact{background:#3b2552;color:#fff}}
+:root[data-theme="dark"] .contact{background:#3b2552;color:#fff}
+.contact h2{font-size:clamp(2rem,6vw,3rem)}
+.contact p{margin:12px auto 24px;max-width:44ch;opacity:.85}
+.phone{display:block;font-family:"DM Serif Display",serif;font-size:clamp(1.8rem,7vw,2.8rem);margin-bottom:22px;text-decoration:none;color:#d8c4ff}
+footer{text-align:center;color:var(--muted);font-size:.9rem;padding:36px 20px 44px}
+@media (max-width:560px){nav .links{display:none}.hero{padding-bottom:70px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <nav>
+      <a class="logo" href="#topo">Cantinho Gourmet</a>
+      <div class="links"><a href="#cardapio">Cardápio</a><a href="#encomendas">Encomendas</a><a href="#contato">Contato</a></div>
+    </nav>
+    <h1 id="topo">Doces feitos com carinho, do nosso cantinho para a sua mesa.</h1>
+    <p>Brigadeiros gourmet, bolos, tortinhas e cupcakes artesanais para adoçar o seu dia e as suas festas.</p>
+    <a class="btn light" href="#contato">Ver contato</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="cardapio">
+    <h2>Nosso cardápio</h2>
+    <p class="sub">Tudo feito na hora, com ingredientes selecionados. Para pedir, é só entrar em contato pelo número que está no final da página.</p>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="encomendas">
+    <h2>Como encomendar</h2>
+    <p class="sub">É simples e rápido.</p>
+    <div class="note">
+      <div><h3>Escolha</h3><p>Veja o cardápio e escolha o que você mais gostou.</p></div>
+      <div><h3>Avise com antecedência</h3><p>Bolos e kits de festa: peça com pelo menos 5 dias de antecedência.</p></div>
+      <div><h3>Retire ou receba</h3><p>Retirada no local ou entrega combinada na sua região.</p></div>
+    </div>
+  </section>
+
+  <section id="contato" style="padding-top:0">
+    <div class="contact">
+      <h2>Vamos adoçar o seu dia?</h2>
+      <p>Entre em contato para pedidos, orçamentos de festas e dúvidas.</p>
+      <div class="phone" id="phoneLink"></div>
+    </div>
+  </section>
+</main>
+
+<footer>© <span id="year"></span> Cantinho Gourmet · Feito com carinho</footer>
+
+<script>
+const TELEFONE_EXIBIDO = "(21) 97416-5584";   
+const PRODUTOS = [
+  {nome:"Brigadeiros gourmet", desc:"Caixa com 12 unidades. Sabores: tradicional, ninho, pistache e beijinho.", preco:"R$ 40,00", emoji:"🍫", fotos:[]},
+  {nome:"Kit personalizado", desc:"Monte o seu kit de doces para presentear ou para a sua festa, com o tema e as cores que você escolher.", preco:"R$ 75,00", emoji:"🎁", fotos:[]},
+  {nome:"Doces decorados", desc:"Doces decorados com o tema e o nome do aniversariante, ótimos como lembrancinha.", preco:"R$8,00 cada" , emoji:"🍭", fotos:[]},
+  {nome:"Trufas", desc:"Caixa com 8 unidades, com ganache cremosa e cobertura de chocolate.", preco:"R$ 30,00", emoji:"🍬", fotos:[]},
+  {nome:"Bolo de aniversário", desc:"Decorado sob medida, com o tema da festa. Valor a partir de, conforme tamanho e tema.", preco:"R$ 150,00", emoji:"🎂", fotos:[]},
+  {nome:"Brownie recheado", desc:"Crocante por fora, macio por dentro, com recheio de brigadeiro.", preco:"R$ 12,50", emoji:"🍪", fotos:[]}
+];
+/* ======================== */
+
+const grid = document.getElementById("grid");
+PRODUTOS.forEach(p => {
+  const imgs = p.fotos && p.fotos.length ? p.fotos : (p.foto ? [p.foto] : []);
+  const c = document.createElement("article");
+  c.className = "card";
+  c.innerHTML =
+    '<div class="photo">' + (imgs.length ? '<img alt="' + p.nome + '" src="' + imgs[0] + '">' : '<span aria-hidden="true">' + p.emoji + '</span><small>sua foto aqui</small>') + '</div>' +
+    '<div class="info"><h3>' + p.nome + '</h3><p>' + p.desc + '</p>' +
+    '<div class="row"><span class="price">' + p.preco + '</span></div></div>';
+  if (imgs.length > 1) {
+    const box = c.querySelector(".photo"), img = box.querySelector("img"), dots = document.createElement("div");
+    dots.className = "dots";
+    imgs.forEach((src, i) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.setAttribute("aria-label", "Ver foto " + (i + 1));
+      if (i === 0) b.className = "on";
+      b.onclick = () => { img.src = src; dots.querySelectorAll("button").forEach(x => x.className = ""); b.className = "on"; };
+      dots.appendChild(b);
+    });
+    box.appendChild(dots);
+  }
+  grid.appendChild(c);
+});
+document.getElementById("phoneLink").textContent = TELEFONE_EXIBIDO;
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
